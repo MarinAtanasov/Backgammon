@@ -22,7 +22,11 @@ internal class ReversedLanes : IReadOnlyList<IGameBoardLane>
 	#endregion
 
 	#region Public and overriden methods
-	public IEnumerator<IGameBoardLane> GetEnumerator() => this.original.GetEnumerator();
+	public IEnumerator<IGameBoardLane> GetEnumerator()
+	{
+		for (var i = 0; i < this.Count; i++)
+			yield return this[i];
+	}
 
 	IEnumerator IEnumerable.GetEnumerator() => this.GetEnumerator();
 	#endregion
