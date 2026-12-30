@@ -20,12 +20,14 @@ public class GameFactoryTests : Tests<BackgammonModule>
 	[Test, Functional]
 	public void TestCreatePlayers()
 	{
+		var factory = this.App.GetGameFactory();
+
 		var player1Name = "Player 1";
-		var player1 = this.App.GetGameFactory().CreatePlayer(player1Name);
+		var player1 = factory.CreatePlayer(player1Name);
 		this.Assert(player1.Name == player1Name, "the created player 1 should have the same name as provided");
 
 		var player2Name = "Player 2";
-		var player2 = this.App.GetGameFactory().CreatePlayer(player2Name);
+		var player2 = factory.CreatePlayer(player2Name);
 		this.Assert(player2.Name == player2Name, "the created player 2 should have the same name as provided");
 
 		this.Assert(player1.Id != player2.Id, "created players should have different ids");
@@ -34,9 +36,11 @@ public class GameFactoryTests : Tests<BackgammonModule>
 	[Test, Functional]
 	public void TestCreatePlayerWithId()
 	{
+		var factory = this.App.GetGameFactory();
 		var playerName = "Player 1";
 		var playerId = Guid.Parse("9c228435-44e9-4b5c-9221-95d3748d2d01");
-		var player = this.App.GetGameFactory().CreatePlayer(playerName, playerId);
+		var player = factory.CreatePlayer(playerName, playerId);
+
 		this.Assert(player.Name == playerName, "the created player should have the same name as provided");
 		this.Assert(player.Id == playerId, "the created player should have the same id as provided");
 	}
@@ -44,8 +48,10 @@ public class GameFactoryTests : Tests<BackgammonModule>
 	[Test, Functional]
 	public void TestRecreatedPlayer()
 	{
-		var player = this.App.GetGameFactory().CreatePlayer("Player 1");
-		var recreated = this.App.GetGameFactory().CreatePlayer(player.Name, player.Id);
+		var factory = this.App.GetGameFactory();
+		var player = factory.CreatePlayer("Player 1");
+		var recreated = factory.CreatePlayer(player.Name, player.Id);
+
 		this.Assert(recreated.GetHashCode() == player.GetHashCode(), "recreated player should have the same hash code as the original");
 		this.Assert(recreated.Equals(player), "recreated player should be equal to the original");
 	}
@@ -53,16 +59,21 @@ public class GameFactoryTests : Tests<BackgammonModule>
 	[Test, Functional]
 	public void TestCreatingPlayerWithNullName()
 	{
-		Action action = () => this.App.GetGameFactory().CreatePlayer(null!);
+		var factory = this.App.GetGameFactory();
+
+		Action action = () => factory.CreatePlayer(null!);
+
 		this.AssertThrows<ArgumentNullException>(action, "passing a null player name is not allowed");
 	}
 
 	[Test, Functional]
 	public void TestCreatingGame()
 	{
-		var player1 = this.App.GetGameFactory().CreatePlayer("Player 1");
-		var player2 = this.App.GetGameFactory().CreatePlayer("Player 2");
-		var game = this.App.GetGameFactory().CreateGame([player1, player2]);
+		var factory = this.App.GetGameFactory();
+		var player1 = factory.CreatePlayer("Player 1");
+		var player2 = factory.CreatePlayer("Player 2");
+		var game = factory.CreateGame([player1, player2]);
+
 		this.Assert(game.App == this.App, "the app should be the same as the one used when creating the game");
 		this.Assert(game.HasEnded == false, "the game has not ended");
 		this.Assert(game.HasStarted == false, "the game has not been started");
@@ -75,25 +86,34 @@ public class GameFactoryTests : Tests<BackgammonModule>
 	[Test, Functional]
 	public void TestCreateGameWithNullPlayers()
 	{
-		Action action = () => this.App.GetGameFactory().CreateGame(null!);
+		var factory = this.App.GetGameFactory();
+
+		Action action = () => factory.CreateGame(null!);
+
 		this.AssertThrows<ArgumentNullException>(action, "passing a null players is not allowed");
 	}
 
 	[Test, Functional]
 	public void TestCreateGameWithOnePlayer()
 	{
-		var player = this.App.GetGameFactory().CreatePlayer("Player 1");
-		Action action = () => this.App.GetGameFactory().CreateGame([player]);
+		var factory = this.App.GetGameFactory();
+		var player = factory.CreatePlayer("Player 1");
+
+		Action action = () => factory.CreateGame([player]);
+
 		this.AssertThrows<ArgumentException>(action, "passing only one player is not allowed");
 	}
 
 	[Test, Functional]
 	public void TestCreateGameWithThreePlayers()
 	{
-		var player1 = this.App.GetGameFactory().CreatePlayer("Player 1");
-		var player2 = this.App.GetGameFactory().CreatePlayer("Player 2");
-		var player3 = this.App.GetGameFactory().CreatePlayer("Player 3");
-		Action action = () => this.App.GetGameFactory().CreateGame([player1, player2, player3]);
+		var factory = this.App.GetGameFactory();
+		var player1 = factory.CreatePlayer("Player 1");
+		var player2 = factory.CreatePlayer("Player 2");
+		var player3 = factory.CreatePlayer("Player 3");
+
+		Action action = () => factory.CreateGame([player1, player2, player3]);
+
 		this.AssertThrows<ArgumentException>(action, "passing more than 2 players is not allowed");
 	}
 

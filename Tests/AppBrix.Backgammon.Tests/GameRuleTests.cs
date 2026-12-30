@@ -22,8 +22,9 @@ public class GameRuleTests : Tests<BackgammonModule>
 	[Test, Functional]
 	public void TestEnterPieceStrategyZeroDice()
 	{
-		var player = this.App.GetGameFactory().CreatePlayer("Player 1");
-		var enemy = this.App.GetGameFactory().CreatePlayer("Player 2");
+		var factory = this.App.GetGameFactory();
+		var player = factory.CreatePlayer("Player 1");
+		var enemy = factory.CreatePlayer("Player 2");
 		var dice = new[] { new DefaultDie(false, 6), new DefaultDie(true, 5) };
 		var turn = new DefaultTurn(player, dice);
 		var context = new DefaultGameRuleStrategyContext();
@@ -41,7 +42,8 @@ public class GameRuleTests : Tests<BackgammonModule>
 	[Test, Functional]
 	public void TestEnterPieceStrategyOneDie()
 	{
-		var player = this.App.GetGameFactory().CreatePlayer("Player 1");
+		var factory = this.App.GetGameFactory();
+		var player = factory.CreatePlayer("Player 1");
 		var dice = new[] { new DefaultDie(false, 6), new DefaultDie(true, 5) };
 		var turn = new DefaultTurn(player, dice);
 		var context = new DefaultGameRuleStrategyContext();
@@ -66,8 +68,9 @@ public class GameRuleTests : Tests<BackgammonModule>
 	[Test, Functional]
 	public void TestEnterPieceStrategyTwoDice()
 	{
-		var player = this.App.GetGameFactory().CreatePlayer("Player 1");
-		var enemy = this.App.GetGameFactory().CreatePlayer("Player 2");
+		var factory = this.App.GetGameFactory();
+		var player = factory.CreatePlayer("Player 1");
+		var enemy = factory.CreatePlayer("Player 2");
 		var dice = new[] { new DefaultDie(false, 6), new DefaultDie(false, 5), new DefaultDie(false, 4), new DefaultDie(true, 3) };
 		var turn = new DefaultTurn(player, dice);
 		var context = new DefaultGameRuleStrategyContext();
@@ -100,8 +103,9 @@ public class GameRuleTests : Tests<BackgammonModule>
 	[Test, Functional]
 	public void TestEnterPieceStrategyNoBarredPieces()
 	{
-		var player = this.App.GetGameFactory().CreatePlayer("Player 1");
-		var enemy = this.App.GetGameFactory().CreatePlayer("Player 2");
+		var factory = this.App.GetGameFactory();
+		var player = factory.CreatePlayer("Player 1");
+		var enemy = factory.CreatePlayer("Player 2");
 		var dice = new[] { new DefaultDie(false, 6), new DefaultDie(true, 5) };
 		var turn = new DefaultTurn(player, dice);
 		var context = new DefaultGameRuleStrategyContext();
@@ -118,8 +122,9 @@ public class GameRuleTests : Tests<BackgammonModule>
 	[Test, Functional]
 	public void TestMovePieceStrategyZeroDice()
 	{
-		var player = this.App.GetGameFactory().CreatePlayer("Player 1");
-		var enemy = this.App.GetGameFactory().CreatePlayer("Player 2");
+		var factory = this.App.GetGameFactory();
+		var player = factory.CreatePlayer("Player 1");
+		var enemy = factory.CreatePlayer("Player 2");
 		var dice = new[] { new DefaultDie(true, 2), new DefaultDie(false, 1) };
 		var turn = new DefaultTurn(player, dice);
 		var context = new DefaultGameRuleStrategyContext();
@@ -138,8 +143,9 @@ public class GameRuleTests : Tests<BackgammonModule>
 	[Test, Functional]
 	public void TestMovePieceStrategyOneDie()
 	{
-		var player = this.App.GetGameFactory().CreatePlayer("Player 1");
-		var enemy = this.App.GetGameFactory().CreatePlayer("Player 2");
+		var factory = this.App.GetGameFactory();
+		var player = factory.CreatePlayer("Player 1");
+		var enemy = factory.CreatePlayer("Player 2");
 		var dice = new[] { new DefaultDie(false, 2), new DefaultDie(false, 1) };
 		var turn = new DefaultTurn(player, dice);
 		var context = new DefaultGameRuleStrategyContext();
@@ -167,8 +173,9 @@ public class GameRuleTests : Tests<BackgammonModule>
 	[Test, Functional]
 	public void TestMovePieceStrategyTwoDice()
 	{
-		var player = this.App.GetGameFactory().CreatePlayer("Player 1");
-		var enemy = this.App.GetGameFactory().CreatePlayer("Player 2");
+		var factory = this.App.GetGameFactory();
+		var player = factory.CreatePlayer("Player 1");
+		var enemy = factory.CreatePlayer("Player 2");
 		var dice = new[] { new DefaultDie(false, 4), new DefaultDie(true, 3), new DefaultDie(false, 2), new DefaultDie(false, 1) };
 		var turn = new DefaultTurn(player, dice);
 		var context = new DefaultGameRuleStrategyContext();
@@ -199,8 +206,9 @@ public class GameRuleTests : Tests<BackgammonModule>
 	[Test, Functional]
 	public void TestBearOffPieceStrategyZeroDice()
 	{
-		var player = this.App.GetGameFactory().CreatePlayer("Player 1");
-		var enemy = this.App.GetGameFactory().CreatePlayer("Player 2");
+		var factory = this.App.GetGameFactory();
+		var player = factory.CreatePlayer("Player 1");
+		var enemy = factory.CreatePlayer("Player 2");
 		var dice = new[] { new DefaultDie(false, 6), new DefaultDie(false, 5) };
 		var turn = new DefaultTurn(player, dice);
 		var context = new DefaultGameRuleStrategyContext();
@@ -218,8 +226,9 @@ public class GameRuleTests : Tests<BackgammonModule>
 	[Test, Functional]
 	public void TestBearOffPieceStrategyOneDie()
 	{
-		var player = this.App.GetGameFactory().CreatePlayer("Player 1");
-		var enemy = this.App.GetGameFactory().CreatePlayer("Player 2");
+		var factory = this.App.GetGameFactory();
+		var player = factory.CreatePlayer("Player 1");
+		var enemy = factory.CreatePlayer("Player 2");
 		var dice = new[] { new DefaultDie(true, 6), new DefaultDie(false, 5), new DefaultDie(false, 4), new DefaultDie(false, 3) };
 		var turn = new DefaultTurn(player, dice);
 		var context = new DefaultGameRuleStrategyContext();
@@ -245,8 +254,9 @@ public class GameRuleTests : Tests<BackgammonModule>
 	[Test, Functional]
 	public void TestBearOffPieceStrategyTwoDice()
 	{
-		var player = this.App.GetGameFactory().CreatePlayer("Player 1");
-		var enemy = this.App.GetGameFactory().CreatePlayer("Player 2");
+		var factory = this.App.GetGameFactory();
+		var player = factory.CreatePlayer("Player 1");
+		var enemy = factory.CreatePlayer("Player 2");
 		var dice = new[] { new DefaultDie(false, 6), new DefaultDie(false, 5), new DefaultDie(false, 4), new DefaultDie(false, 3) };
 		var turn = new DefaultTurn(player, dice);
 		var context = new DefaultGameRuleStrategyContext();
@@ -277,16 +287,11 @@ public class GameRuleTests : Tests<BackgammonModule>
 	#endregion
 
 	#region Private methods
-	private IList<IGameMove> CallGetStrategyValidMoves(GameRuleStrategy strategy, IGameBoard board, ITurn turn, IGameRuleStrategyContext context)
-	{
-		return strategy.GetStrategyAvailableMoves(board, turn, context)
+	private IList<IGameMove> CallGetStrategyValidMoves(GameRuleStrategy strategy, IGameBoard board, ITurn turn, IGameRuleStrategyContext context) =>
+		strategy.GetStrategyAvailableMoves(board, turn, context)
 			.Cast<IGameMove>()
 			.ToList();
-	}
 
-	private IGameBoard CreateDefaultBoard()
-	{
-		return new DefaultBoard();
-	}
+	private IGameBoard CreateDefaultBoard() => new DefaultBoard();
 	#endregion
 }
