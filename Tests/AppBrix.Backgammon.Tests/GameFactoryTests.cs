@@ -96,6 +96,29 @@ public class GameFactoryTests : Tests<BackgammonModule>
 		Action action = () => this.App.GetGameFactory().CreateGame([player1, player2, player3]);
 		this.AssertThrows<ArgumentException>(action, "passing more than 2 players is not allowed");
 	}
+
+	[Test, Functional]
+	public void TestSecondPlayerLaneEnumeration()
+	{
+		var factory = this.App.GetGameFactory();
+		var first = factory.CreatePlayer("Player 1");
+		var second = factory.CreatePlayer("Player 2");
+		var game = factory.CreateGame([first, second]);
+		var forward = game.GetBoard(first).Lanes;
+		var reversed = game.GetBoard(second).Lanes;
+
+		this.Assert(forward.Count == reversed.Count, "same number of lanes should be visible to both players");
+
+		var index = 0;
+		foreach (var lane in reversed)
+		{
+			this.Assert(object.ReferenceEquals(lane, reversed[index]), "enumeration should agree with the indexer");
+			this.Assert(object.ReferenceEquals(lane, forward[forward.Count - index - 1]), "Player 1 sees opposite lane orders");
+			index++;
+		}
+
+		this.Assert(index == reversed.Count, "each lane should be visited exactly once");
+	}
 	#endregion
 
 	#region Private methods
